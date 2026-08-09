@@ -12,7 +12,9 @@ public class StudentService {
     public StudentService() {
         this.studentDAO = new StudentDAO();
     }
-
+    public StudentService(StudentDAO studentDAO) {
+    this.studentDAO = studentDAO;
+}
     public boolean addStudent(Student student) {
         return studentDAO.addStudent(student);
     }
