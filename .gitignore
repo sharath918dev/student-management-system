@@ -1,4 +1,7 @@
-src/main/resources/application.properties
-.vscode/
-*.class
 target/
+.vscode/
+.idea/
+*.iml
+
+# Local database configuration
+src/main/resources/application.properties

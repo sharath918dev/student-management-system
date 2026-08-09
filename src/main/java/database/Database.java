@@ -36,8 +36,7 @@ public class Database {
 
         String url = properties.getProperty("db.url");
         String username = properties.getProperty("db.username");
-        String password = properties.getProperty("db.password");
-
+        String password = System.getenv("DB_PASSWORD");
         return DriverManager.getConnection(
                 url,
                 username,
