@@ -12,25 +12,31 @@ public class Database {
     private static final Properties properties = new Properties();
 
     static {
-        try (InputStream input = Database.class
-                .getClassLoader()
-                .getResourceAsStream("application.properties")) {
+    String configFile = System.getProperty(
+            "test.environment",
+            "application.properties"
+    );
 
-            if (input == null) {
-                throw new RuntimeException(
-                        "application.properties not found."
-                );
-            }
+    try (InputStream input = Database.class
+            .getClassLoader()
+            .getResourceAsStream(configFile)) {
 
-            properties.load(input);
-
-        } catch (IOException e) {
+        if (input == null) {
             throw new RuntimeException(
-                    "Failed to load database configuration.",
-                    e
+                    configFile + " not found."
             );
         }
+
+        properties.load(input);
+
+    } catch (IOException e) {
+        throw new RuntimeException(
+                "Failed to load database configuration.",
+                e
+        );
     }
+}
+    
 
     public static Connection getConnection() throws SQLException {
 
