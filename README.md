@@ -16,7 +16,7 @@ A Java-based Student Management System built using a layered architecture with M
 
 ## Technologies Used
 
-- Java
+- Java 21
 - Maven
 - MySQL
 - JDBC
@@ -243,7 +243,17 @@ JDBC
   v
 MySQL
 ```
+## Maven Dependency
 
+The project uses MySQL Connector/J for JDBC database connectivity.
+
+```xml
+<dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <version>9.4.0</version>
+</dependency>
+```
 ## Version Control
 
 Git is used for source-code version control and GitHub is used for remote repository hosting.
