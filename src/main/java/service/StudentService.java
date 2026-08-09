@@ -23,17 +23,17 @@ public class StudentService {
         return studentDAO.getAllStudents();
     }
 
-    public void updateStudent(Student student) {
-        studentDAO.updateStudent(student);
-    }
+    public boolean updateStudent(Student student) {
+    return studentDAO.updateStudent(student);
+}
 
-    public void deleteStudent(int studentId) {
-        studentDAO.deleteStudent(studentId);
-    }
+    public boolean deleteStudent(int studentId) {
+    return studentDAO.deleteStudent(studentId);
+}
 
-    public void searchStudent(String keyword) {
-        studentDAO.searchStudent(keyword);
-    }
+    public List<Student> searchStudent(String keyword) {
+    return studentDAO.searchStudent(keyword);
+}
 
     public boolean emailExistsForOtherStudent(String email, int studentId) {
         return studentDAO.emailExistsForOtherStudent(email, studentId);

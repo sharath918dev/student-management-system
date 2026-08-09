@@ -61,14 +61,18 @@ public class StudentDAO {
 
     return students;
 }
-  public void searchStudent(String keyword) {
+  public List<Student> searchStudent(String keyword) {
+
+    List<Student> students = new ArrayList<>();
 
     String sql = "SELECT student_id, name, email, age, course " +
                  "FROM students " +
                  "WHERE name LIKE ? OR email LIKE ? OR course LIKE ?";
 
-    try (Connection conn = Database.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
+    try (
+        Connection conn = Database.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql)
+    ) {
 
         String search = "%" + keyword + "%";
 
@@ -78,28 +82,25 @@ public class StudentDAO {
 
         try (ResultSet rs = stmt.executeQuery()) {
 
-            boolean found = false;
-
             while (rs.next()) {
-                found = true;
 
-                System.out.println(
-                    "ID: " + rs.getInt("student_id") +
-                    " | Name: " + rs.getString("name") +
-                    " | Email: " + rs.getString("email") +
-                    " | Age: " + rs.getInt("age") +
-                    " | Course: " + rs.getString("course")
+                Student student = new Student(
+                    rs.getInt("student_id"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getInt("age"),
+                    rs.getString("course")
                 );
-            }
 
-            if (!found) {
-                System.out.println("No students found.");
+                students.add(student);
             }
         }
 
     } catch (SQLException e) {
         System.out.println("Error searching students: " + e.getMessage());
     }
+
+    return students;
 }
     public boolean emailExistsForOtherStudent(String email, int studentId) {
 
@@ -121,11 +122,14 @@ public class StudentDAO {
     }
 }
     // UPDATE
-public void updateStudent(Student student) {
+public boolean updateStudent(Student student) {
+
     String sql = "UPDATE students SET name = ?, email = ?, age = ?, course = ? WHERE student_id = ?";
 
-    try (Connection conn = Database.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
+    try (
+        Connection conn = Database.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql)
+    ) {
 
         stmt.setString(1, student.getName());
         stmt.setString(2, student.getEmail());
@@ -135,37 +139,32 @@ public void updateStudent(Student student) {
 
         int rows = stmt.executeUpdate();
 
-        if (rows > 0) {
-            System.out.println("Student updated successfully.");
-        } else {
-            System.out.println("Student ID not found.");
-        }
+        return rows > 0;
 
     } catch (SQLException e) {
         System.out.println("Error updating student: " + e.getMessage());
+        return false;
     }
 }
-
     // DELETE
-    public void deleteStudent(int studentId)
-    {
-        String sql="DELETE FROM students WHERE student_id=?";
-        try(Connection conn=Database.getConnection(); PreparedStatement stmt=conn.prepareStatement(sql))
-        {
-            stmt.setInt(1,studentId);
-            int rows=stmt.executeUpdate();
-            if(rows>0)
-            {
-                System.out.println("Student deleted successfully");
-            }
-            else
-            {
-                System.out.println("Student ID not found");
-            }
-        }
-        catch(SQLException e)
-        {
-            System.out.println("Error deleting student:"+e.getMessage());
-        }
+    public boolean deleteStudent(int studentId) {
+
+    String sql = "DELETE FROM students WHERE student_id = ?";
+
+    try (
+        Connection conn = Database.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql)
+    ) {
+
+        stmt.setInt(1, studentId);
+
+        int rows = stmt.executeUpdate();
+
+        return rows > 0;
+
+    } catch (SQLException e) {
+        System.out.println("Error deleting student: " + e.getMessage());
+        return false;
     }
+}
 }

@@ -119,7 +119,6 @@ if (added) {
 
     int id = readInt("Enter student ID: ");
 
-    System.out.print("New name: ");
     String name = readRequired("New name: ");
 
     String email = readEmail("New email: ");
@@ -128,7 +127,6 @@ if (added) {
 
     String course = readRequired("New course: ");
 
-    // Check whether the email belongs to another student
     if (studentService.emailExistsForOtherStudent(email, id)) {
         System.out.println("Email already belongs to another student.");
         return;
@@ -142,7 +140,13 @@ if (added) {
             course
     );
 
-    studentService.updateStudent(student);
+    boolean updated = studentService.updateStudent(student);
+
+    if (updated) {
+        System.out.println("Student updated successfully.");
+    } else {
+        System.out.println("Student ID not found.");
+    }
 }
 
     private static void deleteStudent() {
@@ -151,29 +155,76 @@ if (added) {
 
     int id = readInt("Enter student ID: ");
 
-    System.out.print("Are you sure you want to delete student " + id + "? (Y/N): ");
+    System.out.print(
+            "Are you sure you want to delete student "
+                    + id + "? (Y/N): "
+    );
+
     String confirmation = scanner.nextLine().trim();
 
     if (confirmation.equalsIgnoreCase("Y")) {
-        studentService.deleteStudent(id);
+
+        boolean deleted = studentService.deleteStudent(id);
+
+        if (deleted) {
+            System.out.println("Student deleted successfully.");
+        } else {
+            System.out.println("Student ID not found.");
+        }
+
     } else {
         System.out.println("Delete cancelled.");
     }
 }
 
     private static void searchStudent() {
-        System.out.println("\n--- Search Student ---");
-        System.out.println("You can search by name, email, or course.");
-        String keyword = scanner.nextLine().trim();
-        if (keyword.isEmpty()) {
-            System.out.println("Search keyword cannot be empty.");
-            return;
-        }
-        studentService.searchStudent(keyword);
 
+    System.out.println("\n--- Search Student ---");
+    System.out.println("You can search by name, email, or course.");
+
+    String keyword = scanner.nextLine().trim();
+
+    if (keyword.isEmpty()) {
+        System.out.println("Search keyword cannot be empty.");
+        return;
     }
 
-    private static int readAge(String message) {
+    List<Student> students = studentService.searchStudent(keyword);
+
+    if (students.isEmpty()) {
+        System.out.println("No students found.");
+        return;
+    }
+
+    System.out.println("\n==================== SEARCH RESULTS ====================");
+
+    System.out.printf(
+            "%-5s %-20s %-30s %-5s %-15s%n",
+            "ID", "NAME", "EMAIL", "AGE", "COURSE"
+    );
+
+    System.out.println(
+            "--------------------------------------------------------------------------"
+    );
+
+    for (Student student : students) {
+
+        System.out.printf(
+                "%-5d %-20s %-30s %-5d %-15s%n",
+                student.getId(),
+                student.getName(),
+                student.getEmail(),
+                student.getAge(),
+                student.getCourse()
+        );
+    }
+
+    System.out.println(
+            "--------------------------------------------------------------------------"
+    );
+}
+
+private static int readAge(String message) {
 
     while (true) {
         try {
@@ -193,7 +244,6 @@ if (added) {
         }
     }
 }
-
     private static int readInt(String message) {
 
         while (true) {
@@ -236,4 +286,5 @@ if (added) {
         System.out.println("This field cannot be empty.");
     }
 }
+
 }
