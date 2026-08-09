@@ -31,25 +31,36 @@ public class StudentDAO {
     }
 }
     //read
-    public List<Student> getAllStudents()
-    {
-        List<Student> students=new ArrayList<>();
-        String sql="SELECT * FROM students";
-        try(Connection conn=Database.getConnection(); PreparedStatement stmt=conn.prepareStatement(sql); ResultSet rs=stmt.executeQuery())
-        {
-            while(rs.next())
-            {
-                Student student= new Student( rs.getInt("student_id"),rs.getString("name"),rs.getString("email"),rs.getInt("age"),rs.getString("course"));
-                students.add(student);
-            }
+    public List<Student> getAllStudents() {
+
+    List<Student> students = new ArrayList<>();
+
+    String sql = "SELECT * FROM students";
+
+    try (
+        Connection conn = Database.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        ResultSet rs = stmt.executeQuery()
+    ) {
+        while (rs.next()) {
+
+            Student student = new Student(
+                rs.getInt("student_id"),
+                rs.getString("name"),
+                rs.getString("email"),
+                rs.getInt("age"),
+                rs.getString("course")
+            );
+
+            students.add(student);
         }
-        catch(SQLException e)
-        {
-            System.out.println("Error retrieving students:"+e.getMessage());
-        }
-        
-        return students;
+
+    } catch (SQLException e) {
+        System.out.println("Error retrieving students: " + e.getMessage());
     }
+
+    return students;
+}
   public void searchStudent(String keyword) {
 
     String sql = "SELECT student_id, name, email, age, course " +
